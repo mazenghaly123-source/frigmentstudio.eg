@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIGMENT STUDIO — AI Campaigns for Independent Fashion Labels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141210;
+    --paper:#F7F4EC;
+    --volt:#C6FF3A;
+    --volt-2:#D6FF6B;
+    --mute:rgba(247,244,236,.62);
+    --line:rgba(247,244,236,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--paper);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .display{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  a{color:inherit}
+  .tag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.32rem .62rem;border:1.5px solid var(--paper)}
+  .tag.volt{background:var(--volt);color:var(--bg);border-color:var(--volt)}
+  .btn{display:inline-block;background:var(--volt);color:var(--bg);text-decoration:none;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1rem;letter-spacing:.05em;padding:.9rem 1.9rem;border:2px solid var(--volt);transition:.15s}
+  .btn:hover{background:var(--volt-2);border-color:var(--volt-2);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
+  .btn.ghost:hover{background:var(--paper);color:var(--bg)}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:.7rem 4vw;border-bottom:1.5px solid var(--line);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .topbar b{color:var(--paper)}
+
+  .cover{border-bottom:1.5px solid var(--line);padding:4rem 4vw 3.4rem;position:relative;overflow:hidden}
+  .cover-inner{max-width:1200px;margin:0 auto;position:relative}
+  .eyebrow{color:var(--volt);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;margin-bottom:1.4rem}
+  .masthead{font-size:clamp(3.4rem,13vw,11rem);line-height:.84;letter-spacing:-.01em}
+  .masthead .out{-webkit-text-stroke:2px var(--paper);color:transparent}
+  .masthead .volt{color:var(--volt)}
+  .deck{max-width:38rem;font-size:1.12rem;font-weight:500;margin:1.8rem 0 1.9rem;color:var(--paper)}
+  .deck b{color:var(--volt)}
+  .cover-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .cover-cta .fine{color:var(--mute);font-size:.85rem;font-weight:500}
+  .sticker{position:absolute;top:6px;right:0;width:126px;height:126px;border-radius:50%;background:var(--volt);color:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:.84rem;line-height:1.12;transform:rotate(-9deg);padding:1rem}
+
+  .ticker{background:var(--volt);color:var(--bg);overflow:hidden;white-space:nowrap;padding:.7rem 0;border-bottom:1.5px solid var(--bg)}
+  .ticker span{display:inline-block;padding:0 1.4rem;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em}
+  .ticker .x{opacity:.5}
+  .track{display:inline-block;animation:roll 24s linear infinite}
+  @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.track{animation:none}}
+
+  section{padding:4.6rem 4vw;border-bottom:1.5px solid var(--line)}
+  .inner{max-width:1200px;margin:0 auto}
+  h2.display{font-size:clamp(2.2rem,5.5vw,4rem);margin-bottom:.4rem}
+  .kicker{display:flex;align-items:center;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap}
+  .kicker .lead{color:var(--volt);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+
+  .foritems{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1.6rem}
+  .fitem{border:1.5px solid var(--line);padding:1.6rem;background:rgba(247,244,236,.03)}
+  .fitem .n{font-family:'Anton',sans-serif;color:var(--volt);font-size:1.6rem}
+  .fitem h4{font-size:1.05rem;margin:.5rem 0 .3rem}
+  .fitem p{font-size:.9rem;color:var(--mute)}
+  .fornote{margin-top:1.5rem;font-size:.9rem;color:var(--mute);max-width:44rem}
+  .fornote b{color:var(--paper)}
+
+  .sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--paper)}
+  .shot{aspect-ratio:3/4;position:relative;border-right:1.5px solid var(--paper);background:rgba(247,244,236,.06);overflow:hidden}
+  .shot:last-child{border-right:none}
+  .shot .fig{position:absolute;left:50%;top:20%;transform:translateX(-50%)}
+  .fig .h{width:26px;height:26px;border-radius:50%;background:var(--paper);margin:0 auto}
+  .fig .b{width:92px;height:158px;background:var(--paper);margin-top:6px;border-radius:46px 46px 8px 8px}
+  .shot.hot{background:var(--volt)}
+  .shot.hot .h,.shot.hot .b{background:var(--bg)}
+  .shot.dark .h,.shot.dark .b{background:var(--volt)}
+  .shot .num{position:absolute;bottom:.5rem;left:.6rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;background:var(--bg);color:var(--paper);padding:.15rem .45rem;border:1.5px solid var(--paper)}
+  .shot.hot .num{background:var(--bg);color:var(--paper);border-color:var(--bg)}
+  .sheet-note{margin-top:1.4rem;font-size:.9rem;max-width:42rem;color:var(--mute)}
+  .sheet-note b{color:var(--paper)}
+
+  .rates{border:1.5px solid var(--paper)}
+  .rate{display:grid;grid-template-columns:1.2fr 2fr 1fr auto;gap:1.5rem;align-items:center;padding:1.9rem;border-bottom:1.5px solid var(--paper)}
+  .rate:last-child{border-bottom:none}
+  .rate h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.5rem}
+  .rate h3 span{color:var(--volt)}
+  .rate ul{list-style:none;font-size:.9rem;display:flex;flex-direction:column;gap:.3rem;color:var(--mute)}
+  .rate li::before{content:"→ ";color:var(--volt);font-weight:700}
+  .rate .price{font-family:'Anton',sans-serif;font-size:1.8rem}
+  .rate .price small{font-family:'Archivo',sans-serif;font-size:.72rem;font-weight:500;display:block;color:var(--mute)}
+  .rate.hot{background:var(--volt);color:var(--bg)}
+  .rate.hot ul{color:rgba(20,18,16,.72)}
+  .rate.hot li::before{color:var(--bg)}
+  .rate.hot h3 span{color:var(--bg)}
+  .rate.hot .price small{color:rgba(20,18,16,.7)}
+  .rate.hot .btn{background:var(--bg);color:var(--paper);border-color:var(--bg)}
+  .rate.hot .btn:hover{background:#000}
+
+  .zsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--paper)}
+  .zstep{padding:1.9rem;border-right:1.5px solid var(--paper)}
+  .zstep:last-child{border-right:none}
+  .zstep .n{font-family:'Anton',sans-serif;font-size:3rem;color:var(--volt);line-height:1}
+  .zstep h4{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.15rem;margin:.6rem 0 .4rem}
+  .zstep p{font-size:.9rem;color:var(--mute)}
+
+  .last{border-bottom:none;text-align:center;padding:5.6rem 4vw}
+  .last .display{font-size:clamp(2.4rem,7vw,5rem);line-height:1}
+  .last .display em{font-style:normal;color:var(--volt)}
+  .last p{max-width:34rem;margin:1.2rem auto 2rem;font-weight:500;color:var(--mute)}
+
+  footer{border-top:1.5px solid var(--line);padding:1.1rem 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  footer b{color:var(--paper)}
+
+  @media (max-width:900px){
+    .rate{grid-template-columns:1fr;gap:.9rem}
+    .zsteps,.foritems{grid-template-columns:1fr}
+    .zstep{border-right:none;border-bottom:1.5px solid var(--paper)}
+    .zstep:last-child{border-bottom:none}
+    .sticker{width:104px;height:104px;font-size:.74rem}
+  }
+  @media (max-width:640px){
+    .sheet{grid-template-columns:1fr 1fr}
+    .shot:nth-child(2){border-right:none}
+    .shot:nth-child(-n+2){border-bottom:1.5px solid var(--paper)}
+  }
+  :focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span><b>Figment Studio</b> — Cairo</span>
+  <span>Fashion Brand Imagery</span>
+  <span>Est. 2026</span>
+</div>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="sticker"><span>First<br>Frame<br>Free</span></div>
+    <p class="eyebrow">Built for independent fashion founders</p>
+    <h1 class="masthead display">
+      Make your label<br><span class="out">look</span><br><span class="volt">expensive.</span>
+    </h1>
+    <p class="deck">Figment is the visual studio for independent fashion labels — <b>campaign shoots, brand identity, lookbooks and social</b>, all in one place. Built for the drop, delivered in days, priced for founders. The method is AI. The result looks like a production three times the budget.</p>
+    <div class="cover-cta">
+      <a class="btn" href="https://wa.me/200000000000">Start your brand</a>
+      <a class="btn ghost" href="#work">See the work</a>
+    </div>
+    <p class="cover-cta fine" style="margin-top:1.2rem">Send one piece. Get your first look free — before you pay anything.</p>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Got a new drop?</span><span class="x">✦</span>
+    <span>Delivered in days, not weeks</span><span class="x">✦</span>
+    <span>Shoots · branding · lookbooks</span><span class="x">✦</span>
+    <span>Your garments, exactly as they are</span><span class="x">✦</span>
+    <span>Got a new drop?</span><span class="x">✦</span>
+    <span>Delivered in days, not weeks</span><span class="x">✦</span>
+    <span>Shoots · branding · lookbooks</span><span class="x">✦</span>
+    <span>Your garments, exactly as they are</span><span class="x">✦</span>
+  </div>
+</div>
+
+<section id="who">
+  <div class="inner">
+    <div class="kicker"><span class="tag volt">Who we're for</span></div>
+    <h2 class="display">We build one thing well.</h2>
+    <div class="foritems">
+      <div class="fitem">
+        <div class="n">01</div>
+        <h4>Independent labels</h4>
+        <p>Streetwear, modest wear, small-batch — brands run by their own founders, not corporations.</p>
+      </div>
+      <div class="fitem">
+        <div class="n">02</div>
+        <h4>Built by the young</h4>
+        <p>Started on Instagram, moving fast, big taste and a tight budget. That's exactly who we build for.</p>
+      </div>
+      <div class="fitem">
+        <div class="n">03</div>
+        <h4>Ready to level up</h4>
+        <p>Great pieces, weak photos. We close the gap between how good your clothes are and how they look online.</p>
+      </div>
+    </div>
+    <p class="fornote">We don't do weddings, products, or "anyone with a camera request." <b>Fashion labels only</b> — that's the whole point. Specializing is why our work looks like campaigns, not stock photos.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="inner">
+    <div class="kicker"><span class="tag volt">What we make</span></div>
+    <h2 class="display">The whole visual world.</h2>
+    <div class="foritems">
+      <div class="fitem">
+        <div class="n">01</div>
+        <h4>Campaign shoots</h4>
+        <p>Editorial imagery of your collection on AI models and sets — lookbooks, e-comm angles, ad crops.</p>
+      </div>
+      <div class="fitem">
+        <div class="n">02</div>
+        <h4>Brand identity</h4>
+        <p>Logo directions, colour, and the visual language that makes a new label feel real from day one.</p>
+      </div>
+      <div class="fitem">
+        <div class="n">03</div>
+        <h4>Moodboards & direction</h4>
+        <p>The look and feel for your drop — moodboards and storyboards that set the tone before we shoot.</p>
+      </div>
+      <div class="fitem">
+        <div class="n">04</div>
+        <h4>Social mockups</h4>
+        <p>Feed layouts and post mockups so your grid looks designed, not thrown together.</p>
+      </div>
+      <div class="fitem">
+        <div class="n">05</div>
+        <h4>Lookbooks</h4>
+        <p>A full, polished lookbook that presents the collection like a real fashion house would.</p>
+      </div>
+      <div class="fitem">
+        <div class="n">06</div>
+        <h4>Launch-ready assets</h4>
+        <p>Everything sized and exported for feed, stories, and ads — ready to post the day you get it.</p>
+      </div>
+    </div>
+    <p class="fornote">Pick a single shoot, or the full launch. Either way, you leave with a brand that <b>looks like it costs more than it did.</b></p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="inner">
+    <div class="kicker"><span class="lead">The work</span></div>
+    <h2 class="display">Contact sheet</h2>
+    <div class="sheet" style="margin-top:1.6rem">
+      <div class="shot"><div class="fig"><div class="h"></div><div class="b"></div></div><span class="num">FG-01 · Streetwear</span></div>
+      <div class="shot hot"><div class="fig"><div class="h"></div><div class="b"></div></div><span class="num">FG-02 · Drop AW25</span></div>
+      <div class="shot dark"><div class="fig"><div class="h"></div><div class="b"></div></div><span class="num">FG-03 · Modest</span></div>
+      <div class="shot"><div class="fig"><div class="h"></div><div class="b"></div></div><span class="num">FG-04 · Linen</span></div>
+    </div>
+    <p class="sheet-note">Every frame starts from phone photos of your actual pieces. We direct the casting, light and set — <b>the clothes stay exactly yours, stitch for stitch.</b></p>
+  </div>
+</section>
+
+<section id="rates">
+  <div class="inner">
+    <div class="kicker"><span class="lead">Pricing</span></div>
+    <h2 class="display">Rate card</h2>
+    <div class="rates" style="margin-top:1.6rem">
+      <div class="rate hot">
+        <h3>The <span>Campaign</span></h3>
+        <ul>
+          <li>Up to 12 pieces on AI models & sets</li>
+          <li>Editorial lookbook + clean e-comm angles</li>
+          <li>Social-ready crops — feed, stories, ads</li>
+          <li>Delivered in 5 working days</li>
+        </ul>
+        <div class="price">EGP 6,000<small>per collection</small></div>
+        <a class="btn" href="https://wa.me/200000000000">Book</a>
+      </div>
+      <div class="rate">
+        <h3>Brand Launch <span>Kit</span></h3>
+        <ul>
+          <li>Moodboard & visual direction</li>
+          <li>3 logo directions</li>
+          <li>9-post Instagram feed mockup</li>
+          <li>Delivered in 7 working days</li>
+        </ul>
+        <div class="price">EGP 4,000<small>one-time</small></div>
+        <a class="btn ghost" href="https://wa.me/200000000000">Start</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="inner">
+    <div class="kicker"><span class="lead">Process</span></div>
+    <h2 class="display">How it works</h2>
+    <div class="zsteps" style="margin-top:1.6rem">
+      <div class="zstep">
+        <div class="n">1</div>
+        <h4>Send your pieces</h4>
+        <p>Phone photos of each garment, front and back. That's the whole ask.</p>
+      </div>
+      <div class="zstep">
+        <div class="n">2</div>
+        <h4>We direct the shoot</h4>
+        <p>Pick the mood — street, studio minimal, coastal, editorial. We generate, curate, retouch.</p>
+      </div>
+      <div class="zstep">
+        <div class="n">3</div>
+        <h4>Launch in days</h4>
+        <p>Full lookbook plus social assets. Revisions included until it feels like your brand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="last">
+  <h2 class="display">Your next drop deserves<br>a <em>real campaign.</em></h2>
+  <p>Send one piece today. Get your first generated frame free, before you pay anything.</p>
+  <a class="btn" href="https://wa.me/200000000000">Get my free frame</a>
+</section>
+
+<footer>
+  <span>© 2026 <b>Figment Studio</b></span>
+  <span>AI campaigns for independent fashion labels</span>
+  <span>@figmentstudio.eg</span>
+</footer>
+
+</body>
+</html>
